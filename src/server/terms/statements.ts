@@ -1,4 +1,4 @@
-import type { CheckedFigure, Figure } from "../../shared/figures";
+import { type CheckedFigure, type Figure, valueOf } from "../../shared/figures";
 import { money } from "../../shared/format";
 import { dayInMilliseconds } from "../days";
 import {
@@ -10,7 +10,6 @@ import {
   reported,
   roundingAllowanceShareOfRevenue,
   toSource,
-  valueOf,
 } from "./choose-terms";
 import {
   type BalanceKey,

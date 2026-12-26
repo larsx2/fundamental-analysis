@@ -8,7 +8,13 @@ import {
   termTags,
 } from "./term-tags";
 
-import type { CheckedFigure, Figure, SetAside, Source } from "../../shared/figures";
+import {
+  type CheckedFigure,
+  type Figure,
+  type SetAside,
+  type Source,
+  valueOf,
+} from "../../shared/figures";
 
 export type { CheckedFigure, Figure, SetAside, Source };
 
@@ -75,8 +81,6 @@ export const reported = (
   }
   return null;
 };
-
-export const valueOf = (figure: Figure) => (figure.kind === "gap" ? null : figure.value);
 
 export const gap: Figure = { kind: "gap" };
 

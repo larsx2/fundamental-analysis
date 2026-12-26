@@ -100,14 +100,18 @@ export class ReportedNumbers extends Context.Service<
       const onlyTags = (tags: ReadonlyArray<string> | undefined) =>
         tags === undefined ? sql`` : sql`AND ${sql.in("n.tag", tags)}`;
 
+      const storedNumbers = sql`
+        SELECT
+          n.accession, f.filed_on AS "filedOn", f.form, n.taxonomy, n.tag, n.unit,
+          n.start_on AS "startOn", n.end_on AS "endOn", n.fiscal_year AS "fiscalYear", n.value
+        FROM reported_number n JOIN filing f USING (accession)
+      `;
+
       const forTag = SqlSchema.findAll({
         Request: Schema.Struct({ cik: Schema.Int, tag: Schema.String }),
         Result: StoredNumber,
         execute: ({ cik, tag }) => sql`
-          SELECT
-            n.accession, f.filed_on AS "filedOn", f.form, n.taxonomy, n.tag, n.unit,
-            n.start_on AS "startOn", n.end_on AS "endOn", n.fiscal_year AS "fiscalYear", n.value
-          FROM reported_number n JOIN filing f USING (accession)
+          ${storedNumbers}
           WHERE n.cik = ${cik} AND n.tag = ${tag}
           ORDER BY n.fiscal_year, f.filed_on
         `,
@@ -117,10 +121,7 @@ export class ReportedNumbers extends Context.Service<
         Request: Lookup,
         Result: StoredNumber,
         execute: ({ cik, tags }) => sql`
-          SELECT
-            n.accession, f.filed_on AS "filedOn", f.form, n.taxonomy, n.tag, n.unit,
-            n.start_on AS "startOn", n.end_on AS "endOn", n.fiscal_year AS "fiscalYear", n.value
-          FROM reported_number n JOIN filing f USING (accession)
+          ${storedNumbers}
           WHERE n.cik = ${cik} AND n.unit = 'USD' AND n.start_on IS NOT NULL ${onlyTags(tags)}
         `,
       });
@@ -129,10 +130,7 @@ export class ReportedNumbers extends Context.Service<
         Request: Lookup,
         Result: StoredNumber,
         execute: ({ cik, tags }) => sql`
-          SELECT
-            n.accession, f.filed_on AS "filedOn", f.form, n.taxonomy, n.tag, n.unit,
-            n.start_on AS "startOn", n.end_on AS "endOn", n.fiscal_year AS "fiscalYear", n.value
-          FROM reported_number n JOIN filing f USING (accession)
+          ${storedNumbers}
           WHERE n.cik = ${cik} AND n.unit = 'USD' AND n.start_on IS NULL ${onlyTags(tags)}
         `,
       });
@@ -141,10 +139,7 @@ export class ReportedNumbers extends Context.Service<
         Request: Lookup,
         Result: StoredNumber,
         execute: ({ cik, tags }) => sql`
-          SELECT
-            n.accession, f.filed_on AS "filedOn", f.form, n.taxonomy, n.tag, n.unit,
-            n.start_on AS "startOn", n.end_on AS "endOn", n.fiscal_year AS "fiscalYear", n.value
-          FROM reported_number n JOIN filing f USING (accession)
+          ${storedNumbers}
           WHERE n.cik = ${cik} AND n.unit = 'USD/shares' AND n.start_on IS NOT NULL ${onlyTags(tags)}
         `,
       });
