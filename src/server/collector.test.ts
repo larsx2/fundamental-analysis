@@ -250,13 +250,18 @@ describe("Collector", () => {
         INSERT INTO company_logo (cik, image, type, source, fetched_on)
         VALUES (${apple}, ${new Uint8Array([1])}, 'image/svg+xml', 'Apple logo.svg', '2026-11-11')
       `;
+      yield* sql`
+        INSERT INTO report_paragraph (cik, accession, line, heading, section, text)
+        VALUES (${apple}, ${`a-${apple}`}, 1, 0, '', 'The Company designs smartphones.')
+      `;
 
       yield* collector.remove(apple);
       const company = Option.getOrThrow(yield* collector.status(apple));
       const left = yield* sql<{ n: number }>`
         SELECT (SELECT count(*) FROM reported_number WHERE cik = ${apple})
              + (SELECT count(*) FROM filing WHERE cik = ${apple})
-             + (SELECT count(*) FROM company_logo WHERE cik = ${apple}) AS n
+             + (SELECT count(*) FROM company_logo WHERE cik = ${apple})
+             + (SELECT count(*) FROM report_paragraph WHERE cik = ${apple}) AS n
       `;
       expect([company.state, company.asOf, left[0]?.n]).toEqual(["not_collected", null, 0]);
     }).pipe(Effect.provide(services([]))),

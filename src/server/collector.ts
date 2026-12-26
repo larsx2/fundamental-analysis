@@ -337,6 +337,7 @@ export class Collector extends Context.Service<
               yield* sql`DELETE FROM filing WHERE cik = ${cik}`;
               yield* sql`DELETE FROM company_filing WHERE cik = ${cik}`;
               yield* sql`DELETE FROM company_logo WHERE cik = ${cik}`;
+              yield* sql`DELETE FROM report_paragraph WHERE cik = ${cik}`;
               yield* sql`
                 UPDATE company SET
                   state = 'not_collected', failure_reason = NULL, as_of = NULL,
