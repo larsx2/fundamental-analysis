@@ -23,7 +23,7 @@ export const money = (dollars: number) => {
 
 export const moneyShort = (dollars: number) => {
   const size = Math.abs(dollars);
-  if (size === 0) return "$0";
+  if (size < 1e6) return money(dollars);
   if (size < 1e9) return `${signOf(dollars)}$${Math.round(size / 1e6).toLocaleString("en-US")}M`;
   const b = size / 1e9;
   return `${signOf(dollars)}$${fixed(b, b >= 10 ? 1 : 2)}B`;
@@ -35,12 +35,14 @@ export const moneyParts = (dollars: number) => {
 };
 
 export const axisMoney = (dollars: number) => {
-  if (dollars === 0) return "$0";
   const size = Math.abs(dollars);
+  if (size < 1e3) return money(dollars);
   const text =
     size >= 1e9
       ? `$${+(size / 1e9).toFixed(size >= 1e10 ? 0 : 1)}B`
-      : `$${Math.round(size / 1e6)}M`;
+      : size >= 1e6
+        ? `$${+(size / 1e6).toFixed(size >= 1e7 ? 0 : 1)}M`
+        : `$${Math.round(size / 1e3)}K`;
   return `${signOf(dollars)}${text}`;
 };
 

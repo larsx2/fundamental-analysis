@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { centsOfDollar, money, yearEndInWords } from "./format";
+import { axisMoney, centsOfDollar, money, moneyShort, yearEndInWords } from "./format";
 
 describe("money in words", () => {
   // Apple.s fiscal 2023, from its annual report (10-K): revenue of $383,285
@@ -10,6 +10,18 @@ describe("money in words", () => {
     expect(money(-5_228_000_000)).toBe("−$5.23 billion");
     expect(money(960_400_000)).toBe("$960 million");
     expect(money(0)).toBe("$0");
+  });
+
+  // Tesla's fiscal 2010 income tax was $173 thousand, from its annual report (10-K).
+  it("never shortens a figure below one million to zero", () => {
+    expect(moneyShort(173_000)).toBe("$173,000");
+    expect(moneyShort(-173_000)).toBe("−$173,000");
+    expect(moneyShort(0)).toBe("$0");
+  });
+
+  it("gives each line of a small axis its own label", () => {
+    expect([0, 100_000, 200_000].map(axisMoney)).toEqual(["$0", "$100K", "$200K"]);
+    expect([1_000_000, 1_500_000, 2_000_000].map(axisMoney)).toEqual(["$1M", "$1.5M", "$2M"]);
   });
 });
 
