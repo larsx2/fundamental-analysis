@@ -41,7 +41,7 @@ export const ask = async (input: Case, signal?: AbortSignal): Promise<AskOutput>
       question: input.question,
       earlier: input.earlier,
     }),
-    signal,
+    signal: signal ?? null,
   });
   if (!response.ok) {
     return {
