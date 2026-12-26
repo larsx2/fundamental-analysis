@@ -33,7 +33,7 @@ export const returns = (data: CompanyData): LookupResult => {
     detail: "Divided by the tool, before tax",
     figures,
     notes: [
-      "This is operating income divided by debt plus equity, before tax. Return on invested capital takes tax out first; the tool does not collect tax on its own line, so this rough version reads higher than the real one.",
+      "This is operating income divided by debt plus equity, before tax. Return on invested capital takes tax out first, so this rough version reads higher than the real one.",
     ],
     drawing: {
       kind: "bars",

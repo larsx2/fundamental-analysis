@@ -37,7 +37,7 @@ export const notCollected = [
   "share prices, so it cannot say whether the shares are cheap or worth buying",
   "the text of annual reports before the latest one, so it cannot quote what a company said in earlier years",
   "short-term investments, so cash may read low and net debt high",
-  "interest and tax on their own lines, so return on invested capital can only be worked out before tax",
+  "interest on its own line, only together with other income",
 ];
 
 export const recent = (company: CompanyData) => company.years.slice(-yearsShown);

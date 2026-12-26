@@ -79,6 +79,19 @@ describe("the agent's lookups, from trimmed SEC data", () => {
     }),
   );
 
+  // Apple's annual report for fiscal 2023: provision for income taxes $16,741 million.
+  it.effect("gives income tax, and never says the tool does not collect it", () =>
+    Effect.gen(function* () {
+      const data = yield* companyData("apple");
+      const { figures } = runLookup(data, "trend", { ticker: "AAPL", terms: ["Income tax"] });
+      expect(figures["Income tax, fiscal 2023"]).toBe("$16.7 billion");
+      const notes = ["company", "returns"].flatMap(
+        (name) => runLookup(data, name, { ticker: "AAPL" }).notes,
+      );
+      expect(notes.filter((note) => /not collect[^.]*\btax\b/.test(note))).toEqual([]);
+    }),
+  );
+
   it.effect("keeps a gap a gap rather than writing it as zero", () =>
     Effect.gen(function* () {
       const data = yield* companyData("costco");
